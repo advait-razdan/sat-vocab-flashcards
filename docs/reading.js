@@ -49,9 +49,19 @@ const clock = (ms) => {
 };
 const pct = (x) => (x == null ? "–" : `${Math.round(x * 100)}%`);
 
+const SYNC_EVERY_Q = 3; // answered questions between automatic pushes to the gist
+let unsynced = 0; // questions answered since the last push
+
+// Highlights are saved here and ride along with the next push.
 function saveAndSync() {
   saveReading(reading);
-  scheduleSync();
+}
+
+// GitHub allows 100 gist updates an hour, so push every few questions, not every one.
+function saveAfterAnswer() {
+  saveReading(reading);
+  unsynced += 1;
+  if (unsynced >= SYNC_EVERY_Q) scheduleSync();
 }
 
 // ---------- Figures ----------
@@ -468,7 +478,7 @@ function check() {
   syncTimer();
   if (!cur.redo && !reading.attempts[cur.q.id]) {
     reading.attempts[cur.q.id] = { choice: cur.choice, correct: cur.choice === cur.q.answer, ms: Math.round(cur.elapsed), at: Date.now() };
-    saveAndSync();
+    saveAfterAnswer();
   }
   const y = scrollY;
   renderCard(qEl, cur.q, cur);
@@ -690,6 +700,8 @@ function setSyncState(kind, message = "") {
   $("sync-text").textContent = labels[kind];
   $("sync-icon").className = `icon ${kind === "ok" || kind === "syncing" ? "i-cloud-ok" : "i-cloud-off"}`;
   $("sync").title = describeSync();
+  $("sync-push").hidden = kind === "local";
+  $("sync-push").disabled = kind === "syncing";
   if ($("sync-dialog").open) renderSyncDialog();
 }
 
@@ -714,6 +726,7 @@ async function runSync() {
   if (!hasToken()) return setSyncState("local");
   if (syncing) { syncAgain = true; return; }
   syncing = true;
+  unsynced = 0;
   setSyncState("syncing");
   try {
     const merged = await syncReading(reading);
@@ -773,6 +786,7 @@ $("sync").addEventListener("click", () => { renderSyncDialog(); $("sync-dialog")
 $("connect-sync").addEventListener("click", connectSync);
 $("token-input").addEventListener("keydown", (e) => { if (e.key === "Enter") connectSync(); });
 $("sync-now").addEventListener("click", () => scheduleSync(0));
+$("sync-push").addEventListener("click", () => scheduleSync(0));
 $("disconnect-sync").addEventListener("click", () => { disconnect(); setSyncState("local"); renderSyncDialog(); });
 document.querySelectorAll("dialog").forEach((d) => {
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
