@@ -1,6 +1,6 @@
 // Offline support: cache the whole app on install, serve it cache-first.
 // Bump VERSION whenever any file below changes, so devices pick up the update.
-const VERSION = "v8";
+const VERSION = "v9";
 const CACHE = `satflash-${VERSION}`;
 const FILES = [
   "./",
@@ -20,7 +20,7 @@ const FILES = [
   "icons/app-180.png",
   "icons/app-192.png",
   "icons/app-512.png",
-  ...["arrow-counter-clockwise", "check", "cloud-check", "cloud-slash", "list-magnifying-glass", "moon", "sun", "x"]
+  ...["arrow-counter-clockwise", "check", "cloud-arrow-up", "cloud-check", "cloud-slash", "list-magnifying-glass", "moon", "sun", "x"]
     .map((n) => `icons/${n}.svg`),
 ];
 

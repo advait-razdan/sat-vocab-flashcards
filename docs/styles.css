@@ -120,6 +120,7 @@ h2 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.01em; 
 .i-reset { -webkit-mask-image: url("icons/arrow-counter-clockwise.svg"); mask-image: url("icons/arrow-counter-clockwise.svg"); }
 .i-cloud-ok { -webkit-mask-image: url("icons/cloud-check.svg"); mask-image: url("icons/cloud-check.svg"); }
 .i-cloud-off { -webkit-mask-image: url("icons/cloud-slash.svg"); mask-image: url("icons/cloud-slash.svg"); }
+.i-upload { -webkit-mask-image: url("icons/cloud-arrow-up.svg"); mask-image: url("icons/cloud-arrow-up.svg"); }
 .i-theme { -webkit-mask-image: url("icons/moon.svg"); mask-image: url("icons/moon.svg"); }
 :root[data-theme="dark"] .i-theme { -webkit-mask-image: url("icons/sun.svg"); mask-image: url("icons/sun.svg"); }
 @media (prefers-color-scheme: dark) {
