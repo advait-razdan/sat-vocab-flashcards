@@ -41,7 +41,7 @@ export function saveLocal(progress) {
 export const hasToken = () => !!read(TOKEN_KEY);
 
 export class SyncError extends Error {
-  constructor(kind, message) { super(message); this.kind = kind; } // kind: offline | auth | other
+  constructor(kind, message) { super(message); this.kind = kind; } // kind: offline | auth | limit | other
 }
 
 async function api(path, token, options = {}) {
@@ -59,6 +59,12 @@ async function api(path, token, options = {}) {
     });
   } catch {
     throw new SyncError("offline", "No connection");
+  }
+  if (res.status === 403 && res.headers.get("X-RateLimit-Remaining") === "0") {
+    // GitHub allows 100 gist updates an hour per account; the token itself is fine.
+    const at = new Date(Number(res.headers.get("X-RateLimit-Reset")) * 1000);
+    const time = at.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+    throw new SyncError("limit", `GitHub's hourly update limit is used up, try again after ${time}`);
   }
   if (res.status === 401 || res.status === 403) throw new SyncError("auth", "GitHub rejected the token");
   if (!res.ok) throw new SyncError("other", `GitHub error ${res.status}`);

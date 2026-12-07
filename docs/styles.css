@@ -487,7 +487,7 @@ input:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; borde
 /* Small screens */
 @media (max-width: 480px) {
   .stats { gap: 14px; }
-  .sync #sync-text { display: none; }
+  .sync #sync-text, .sync .sync-label { display: none; }
   .sync { padding: 0; }
   .back-scroll { padding: 20px 20px 24px; }
 }

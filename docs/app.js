@@ -92,7 +92,9 @@ async function answer(remembered) {
   recordAnswer(session, currentId, remembered);
   saveLocal(progress);
   updateStats();
-  scheduleSync();
+  // GitHub allows 100 gist updates an hour, so push every few answers, not every one.
+  unsynced += 1;
+  if (unsynced >= SYNC_EVERY) scheduleSync();
   setRevealed(false);
 
   const dx = remembered ? 24 : -24;
@@ -123,6 +125,8 @@ function updateStats() {
 
 // ---------- Sync ----------
 
+const SYNC_EVERY = 5; // answers between automatic pushes to the gist
+let unsynced = 0; // answers since the last push
 let syncTimer = null;
 let syncing = false;
 let syncAgain = false;
@@ -134,6 +138,8 @@ function setSyncState(kind, message = "") {
   $("sync-text").textContent = labels[kind];
   $("sync-icon").className = `icon ${kind === "ok" || kind === "syncing" ? "i-cloud-ok" : "i-cloud-off"}`;
   $("sync").title = describeSync();
+  $("sync-push").hidden = kind === "local";
+  $("sync-push").disabled = kind === "syncing";
   if ($("sync-dialog").open) renderSyncDialog();
 }
 
@@ -158,6 +164,7 @@ async function runSync() {
   if (!hasToken()) return setSyncState("local");
   if (syncing) { syncAgain = true; return; }
   syncing = true;
+  unsynced = 0;
   setSyncState("syncing");
   try {
     const merged = await sync(progress);
@@ -325,6 +332,7 @@ $("sync").addEventListener("click", () => { renderSyncDialog(); $("sync-dialog")
 $("connect-sync").addEventListener("click", connectSync);
 $("token-input").addEventListener("keydown", (e) => { if (e.key === "Enter") connectSync(); });
 $("sync-now").addEventListener("click", () => scheduleSync(0));
+$("sync-push").addEventListener("click", () => scheduleSync(0));
 $("disconnect-sync").addEventListener("click", () => { disconnect(); setSyncState("local"); renderSyncDialog(); });
 document.querySelectorAll("dialog").forEach((d) => {
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); // click on backdrop

@@ -1,6 +1,6 @@
 // Offline support: cache the whole app on install, serve it cache-first.
 // Bump VERSION whenever any file below changes, so devices pick up the update.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = `satflash-${VERSION}`;
 const FILES = [
   "./",

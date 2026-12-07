@@ -33,6 +33,7 @@
       <div><dt>Today</dt><dd id="stat-today">0</dd></div>
     </dl>
     <div class="actions">
+      <button class="sync" id="sync-push" type="button" title="Push your progress to GitHub now" hidden><span class="icon i-cloud-ok"></span><span class="sync-label">Update progress</span></button>
       <button class="sync" id="sync" type="button" aria-label="Sync settings"><span class="icon" id="sync-icon"></span><span id="sync-text" role="status"></span></button>
       <button class="icon-btn" id="open-list" type="button" aria-label="Word list"><span class="icon i-list"></span></button>
       <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode"><span class="icon i-theme"></span></button>
@@ -102,6 +103,7 @@
     </div>
     <div id="sync-connected" hidden>
       <p id="sync-detail"></p>
+      <p>Progress is pushed every 5 answers, when you leave the page, or when you press Update progress.</p>
       <div class="confirm-actions">
         <button class="btn btn-plain" id="disconnect-sync" type="button">Disconnect</button>
         <button class="btn btn-plain" id="sync-now" type="button">Sync now</button>
